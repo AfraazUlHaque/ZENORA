@@ -1,175 +1,55 @@
-# 🌍 ZENORA - AI Climate Digital Twin
+# ZENORA: AI Climate Digital Twin
 
-> **AI-Powered Digital Twin of India's Climate using India's National Data**
+**A proof-of-concept digital twin of regional climate for Kerala and Tamil Nadu.** Built for ISRO BAH 2026.
 
-ZENORA is an AI-powered Climate Digital Twin developed for **ISRO BAH 2026**. The platform combines **Weighted Graph Neural Networks (Weighted GNN)**, **GIS-based spatial intelligence**, and **live weather data assimilation** to create a virtual representation of regional climate conditions. It enables intelligent climate forecasting, flood and drought risk assessment, interactive visualization, and scenario-based climate simulations.
+It forecasts rainfall 1, 3 and 7 days ahead with a weighted graph neural network, corrects the forecast with live weather, and turns it into flood and drought risk views and what-if scenarios.
 
-The current Proof-of-Concept focuses on **Kerala** and **Tamil Nadu**, while the modular GIS framework allows seamless expansion to all Indian states.
+## What you can do with it
 
----
+| Screen | What it shows |
+|---|---|
+| Dashboard | Current state and key indicators |
+| Forecast | 1, 3 and 7 day rainfall forecasts |
+| Flood / Drought | Risk scores and advisories |
+| GIS | Risk layers on a Leaflet map |
+| Weather | Live observations |
+| What-If | Scenario simulation |
+| Model Performance | Recorded evaluation metrics |
 
-# ✨ Key Features
+## How it works
 
-- 🌦 AI-powered Climate Forecasting
-- 🌍 Climate Digital Twin Visualization
-- 🛰 Historical Climate Data Integration
-- ☁ Live Weather Data Assimilation
-- 🗺 GIS-based Spatial Intelligence
-- 🌊 Flood Risk Prediction
-- 🌾 Drought Risk Assessment
-- 🤖 Weighted Graph Neural Network (Weighted GNN)
-- 📊 Interactive Dashboard
-- 🔍 Historical Climate Analytics
-- 🎯 What-if Scenario Simulator
-- ⚠ Early Decision Support System
-- 🇮🇳 Scalable to Pan-India Deployment
-
----
-
-# 🏗 System Architecture
-
-```
-Historical Climate Data
-          │
-          ▼
- Data Preprocessing
-(Normalization • GIS Masking • Feature Engineering)
-          │
-          ▼
- Weighted Graph Neural Network
-          │
-          ▼
- Live Weather Data Assimilation
-          │
-          ▼
- Climate Digital Twin
-          │
-          ▼
- Dashboard • Forecast • Flood Risk • Drought Risk
-          │
-          ▼
- What-if Scenario Simulation
+```mermaid
+flowchart LR
+  A[IMD rainfall and temperature grids] --> B[GIS masking and features]
+  B --> C[Spatial graph, nearest neighbours]
+  C --> D[Weighted GNN]
+  E[Live weather] --> F[Data assimilation]
+  D --> F --> G[Flood and drought risk] --> H[React dashboard]
 ```
 
----
+The data and training pipeline lives in [CDT.SCRIPTS](https://github.com/AfraazUlHaque/CDT.SCRIPTS). An ExtraTrees regressor is the baseline and an LSTM + GNN hybrid was tried as an experiment.
 
-# 🧠 AI Model
+**Stack:** PyTorch, scikit-learn, GeoPandas, FastAPI, React, Vite, Leaflet, Recharts
 
-## Final Model
+## Running it
 
-- Weighted Graph Neural Network (Weighted GNN)
+Datasets and trained models are not committed. Generate them with the pipeline first and place the model, scalers, graphs and predictions under `backend/outputs/`.
 
-## Baseline Model
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn app:app --reload
 
-- ExtraTrees Regressor
-
-## Experimental Model
-
-- Hybrid LSTM + GNN
-
-After evaluating multiple approaches, **Weighted GNN** was selected because it provided the best balance of spatial learning capability, forecasting accuracy, scalability, and real-time inference performance.
-
----
-
-# 🛰 Data Sources
-
-- IMD Historical Climate Data
-- Open-Meteo Weather API
-- GIS Shapefiles
-- Terrain & Spatial Data
-
----
-
-# 💻 Tech Stack
-
-### AI & Machine Learning
-
-- PyTorch
-- Scikit-learn
-- NumPy
-- Pandas
-
-### GIS
-
-- GeoPandas
-- Shapely
-- Leaflet
-- GIS Masking
-
-### Backend
-
-- Python
-- FastAPI
-- Uvicorn
-
-### Frontend
-
-- React.js
-- Vite
-- Axios
-
-### Visualization
-
-- Matplotlib
-- Recharts
-- Leaflet Maps
-
----
-
-# 📂 Project Structure
-
-```
-backend/
-frontend/
-eda/
-pipeline/
-README.md
-.gitignore
+# second terminal
+cd frontend
+npm install
+npm run dev
 ```
 
----
+## Limitations
 
-# 🚀 Future Scope
+A two-state proof of concept, not an operational warning system.
 
-- Expansion to all Indian states
-- Multi-hazard forecasting
-- Cyclone & Heatwave Prediction
-- Satellite Image Assimilation
-- ISRO Data Integration
-- Mobile Application
-- Real-time Alert System
-- Decision Support for Government Agencies
+## Team
 
----
-
-# 👥 Team
-
-### Team Name
-
-**ZENORA**
-
-### Problem Statement
-
-**AI-Powered Digital Twin of India's Climate using India's National Data**
-
-### Team Leader
-
-**Afraaz Ul Haque**
-
-### Team Members
-
-- Naira Karim
-- Nasir Yousuf
-- Hamza Ansari
-
----
-
-# 🏆 Developed For
-
-**ISRO BAH 2026**
-
-Building an intelligent Climate Digital Twin for regional climate forecasting, disaster preparedness, and data-driven decision support.
-
----
-
-## ⭐ If you found this project interesting, don't forget to Star the repository!
+Afraaz Ul Haque (lead), Naira Karim, Nasir Yousuf, Hamza Ansari
